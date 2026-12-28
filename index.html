@@ -449,7 +449,7 @@ const GUESTBOOK_URL = 'https://script.google.com/macros/s/AKfycbw1AsqWKFffnlbk8Y
   gcal.target = '_blank'; gcal.rel = 'noopener';
 
   // gallery
-  const photos = [
+  const allPhotos = [
     '리본을 쥔 신랑과 손으로 입을 가리고 웃는 신부',
     '온실 소파에 기대앉아 서로를 바라보는 두 사람',
     '창가에 앉아 손을 흔드는 신랑과 웃는 신부',
@@ -493,6 +493,8 @@ const GUESTBOOK_URL = 'https://script.google.com/macros/s/AKfycbw1AsqWKFffnlbk8Y
     const n = String(i + 1).padStart(2, '0');
     return {src: 'photos/g' + n + '.jpg', thumb: 'photos/t' + n + '.jpg', alt};
   });
+  // show photos 23–39 first, then 1–22
+  const photos = [...allPhotos.slice(22), ...allPhotos.slice(0, 22)];
   const track = $('track');
   track.innerHTML = photos.map((p, i) => '<figure><img src="' + p.src + '" alt="' + p.alt + '"' + (i ? ' loading="lazy"' : '') + ' width="933" height="1400"></figure>').join('');
   $('thumbs').innerHTML = photos.map((p, i) => '<button type="button" data-i="' + i + '" aria-label="' + (i + 1) + '번째 사진 보기"><img src="' + p.thumb + '" alt="" loading="lazy"></button>').join('');
