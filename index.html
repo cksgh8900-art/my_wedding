@@ -497,8 +497,8 @@ const GUESTBOOK_URL = 'https://script.google.com/macros/s/AKfycbw1AsqWKFffnlbk8Y
     const n = String(i + 1).padStart(2, '0');
     return {src: 'photos/g' + n + '.jpg', thumb: 'photos/t' + n + '.jpg', alt};
   });
-  // show photos 23–39 first, then 1–22
-  const photos = [...allPhotos.slice(22), ...allPhotos.slice(0, 22)];
+  // show photos 23–39 first, then 2–22 (photo 1 removed)
+  const photos = [...allPhotos.slice(22), ...allPhotos.slice(1, 22)];
   const track = $('track');
   track.innerHTML = photos.map((p, i) => '<figure><img src="' + p.src + '" alt="' + p.alt + '"' + (i ? ' loading="lazy"' : '') + ' width="933" height="1400"></figure>').join('');
   $('thumbs').innerHTML = photos.map((p, i) => '<button type="button" data-i="' + i + '" aria-label="' + (i + 1) + '번째 사진 보기"><img src="' + p.thumb + '" alt="" loading="lazy"></button>').join('');
